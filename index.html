@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catequesis Prematrimonial — NT News Guiones</title>
+<meta name="description" content="Guiones dramatizados para la Catequesis Prematrimonial — Parroquia San Nicolás de Tolentino">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Merriweather:wght@300;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --presentador-bg: #1B3A5C;
+  --presentador-text: #ffffff;
+  --presentadora-bg: #7B2D8E;
+  --presentadora-text: #ffffff;
+  --reportero-bg: #1A6B4A;
+  --reportero-text: #ffffff;
+  --reportera-bg: #C0392B;
+  --reportera-text: #ffffff;
+  --page-bg: #FFFFFF;
+  --text-main: #1A1A1A;
+  --text-secondary: #444444;
+  --text-muted: #777777;
+  --gold: #B8860B;
+  --gold-light: #D4A843;
+  --crimson: #B22234;
+  --border: #E0E0E0;
+  --surface: #F7F7F5;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Merriweather', Georgia, serif;
+  background: var(--page-bg);
+  color: var(--text-main);
+  line-height: 1.9;
+  font-size: 18px;
+}
+
+/* HEADER */
+.hero { text-align: center; padding: 2.5rem 1.5rem 2rem; border-bottom: 2px solid var(--border); background: var(--surface); }
+.logo-container { width: 150px; height: 150px; margin: 0 auto 1rem; }
+.logo-container img { width: 100%; height: 100%; object-fit: contain; }
+.hero h1 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 0.2rem; }
+.hero .subtitle { font-size: 1rem; color: var(--gold); font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.hero .parish { font-size: 0.95rem; color: var(--text-muted); font-style: italic; margin-top: 0.3rem; }
+
+/* LEGEND */
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; padding: 1rem; border-bottom: 2px solid var(--border); background: var(--surface); }
+.legend-item { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; }
+.legend-dot { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; }
+
+/* NAV */
+.nav-section { padding: 1.5rem 1rem; max-width: 800px; margin: 0 auto; }
+.nav-section h2 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--text-muted); text-align: center; margin-bottom: 1rem; font-weight: 400; font-style: italic; }
+.nav-grid { display: flex; flex-direction: column; gap: 0.5rem; }
+.nav-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; background: var(--surface); border: 2px solid var(--border); border-radius: 12px; text-decoration: none; color: var(--text-main); transition: all 0.2s ease; }
+.nav-card:hover, .nav-card:active { border-color: var(--crimson); background: #FFF5F5; transform: translateX(4px); }
+.nav-num { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: var(--crimson); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: #fff; }
+.nav-card-text h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+.nav-card-text .ref { font-size: 0.85rem; color: var(--gold); font-weight: 700; margin-top: 0.1rem; }
+
+/* SECTIONS */
+.guion-section { max-width: 800px; margin: 0 auto; padding: 2.5rem 1rem 1rem; }
+.guion-section + .guion-section { border-top: 3px solid var(--border); }
+.section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.section-num { flex-shrink: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--crimson); display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: #fff; }
+.section-title-group h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--text-main); line-height: 1.3; }
+.section-title-group .bible-ref { font-size: 1rem; color: var(--gold); font-weight: 700; margin-top: 0.15rem; }
+
+/* BIBLE TEXT */
+.bible-text { background: var(--surface); border-left: 4px solid var(--gold); border-radius: 0 10px 10px 0; padding: 1.2rem 1.5rem; margin-bottom: 2rem; font-style: italic; color: var(--text-secondary); font-size: 1rem; line-height: 1.9; max-height: 180px; overflow: hidden; position: relative; transition: max-height 0.5s ease; }
+.bible-text.expanded { max-height: 15000px; }
+.bible-text p { margin-bottom: 0.5rem; }
+.bible-text .fade-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 70px; background: linear-gradient(transparent, var(--surface)); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 0.6rem; }
+.bible-text.expanded .fade-overlay { display: none; }
+.toggle-bible { background: var(--gold); border: none; color: #fff; padding: 0.4rem 1.2rem; border-radius: 20px; font-size: 0.85rem; cursor: pointer; font-family: 'Merriweather', serif; font-weight: 700; transition: all 0.2s; }
+.toggle-bible:hover { background: var(--gold-light); }
+
+/* ===== NAME FORM ===== */
+.name-form-container {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.name-form-container h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+  color: var(--text-main);
+}
+.name-form-container p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+.name-field {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.name-field label {
+  flex-shrink: 0;
+  width: auto;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  color: #fff;
+  min-width: 130px;
+  text-align: center;
+}
+.name-field input {
+  flex: 1;
+  font-family: 'Merriweather', serif;
+  font-size: 1.05rem;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.name-field input:focus { border-color: var(--gold); }
+.name-field input::placeholder { color: #bbb; font-style: italic; }
+
+.btn-start {
+  display: block;
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.8rem;
+  font-family: 'Merriweather', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--crimson);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-start:hover { background: #9B1C2A; }
+.btn-start:disabled { background: #ccc; cursor: not-allowed; }
+
+/* RESET BUTTON */
+.btn-reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  font-family: 'Merriweather', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: #fff;
+  color: var(--crimson);
+  border: 2px solid var(--crimson);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-reset:hover { background: var(--crimson); color: #fff; }
+
+/* ACTIVE NAMES BAR */
+.active-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.8rem;
+  background: #FAFAF8;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.active-names .name-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  color: #fff;
+}
+
+/* SCRIPT */
+.script-label { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 1rem; color: var(--crimson); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.script-label::before { content: '🎬'; font-size: 1.2rem; }
+.script-cards { display: flex; flex-direction: column; gap: 0.7rem; }
+.script-card { border-radius: 12px; padding: 1.2rem 1.3rem; border-left: 6px solid transparent; }
+.script-card.actor-presentador { background: #E8F0F8; border-left-color: var(--presentador-bg); }
+.script-card.actor-presentadora { background: #F3E8F8; border-left-color: var(--presentadora-bg); }
+.script-card.actor-reportero { background: #E5F5ED; border-left-color: var(--reportero-bg); }
+.script-card.actor-reportera { background: #FDE8E6; border-left-color: var(--reportera-bg); }
+.script-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.script-role { font-weight: 700; font-size: 1.05rem; padding: 0.2rem 0.7rem; border-radius: 6px; color: #fff; }
+.actor-presentador .script-role { background: var(--presentador-bg); }
+.actor-presentadora .script-role { background: var(--presentadora-bg); }
+.actor-reportero .script-role { background: var(--reportero-bg); }
+.actor-reportera .script-role { background: var(--reportera-bg); }
+.script-time { font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); background: rgba(0,0,0,0.06); padding: 0.2rem 0.6rem; border-radius: 6px; }
+.script-dialog { font-size: 1.25rem; color: var(--text-main); line-height: 1.85; font-weight: 400; }
+
+/* PERSONALIZED NAME IN DIALOG */
+.script-dialog .inserted-name {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.script-dialog .inserted-name.n-presentador { color: var(--presentador-bg); text-decoration-color: var(--presentador-bg); }
+.script-dialog .inserted-name.n-presentadora { color: var(--presentadora-bg); text-decoration-color: var(--presentadora-bg); }
+.script-dialog .inserted-name.n-reportero { color: var(--reportero-bg); text-decoration-color: var(--reportero-bg); }
+.script-dialog .inserted-name.n-reportera { color: var(--reportera-bg); text-decoration-color: var(--reportera-bg); }
+
+.hidden { display: none !important; }
+
+/* BACK / FOOTER */
+.back-top { text-align: center; padding: 1.5rem; }
+.back-top a { color: var(--crimson); text-decoration: none; font-size: 1rem; font-weight: 700; padding: 0.5rem 1.5rem; border: 2px solid var(--crimson); border-radius: 25px; transition: all 0.2s; }
+.back-top a:hover { background: var(--crimson); color: #fff; }
+footer { text-align: center; padding: 2rem 1rem; border-top: 3px solid var(--border); color: var(--text-muted); font-size: 0.9rem; background: var(--surface); }
+footer .cross { font-size: 1.4rem; margin-bottom: 0.3rem; color: var(--gold); }
+
+@media (min-width: 600px) {
+  body { font-size: 20px; }
+  .hero h1 { font-size: 2.5rem; }
+  .logo-container { width: 180px; height: 180px; }
+  .script-dialog { font-size: 1.35rem; }
+  .guion-section { padding: 3rem 2rem 1.5rem; }
+}
+@media (max-width: 400px) {
+  .script-card-header { flex-direction: column; align-items: flex-start; gap: 0.3rem; }
+  .script-dialog { font-size: 1.15rem; }
+  .name-field { flex-direction: column; align-items: stretch; gap: 0.3rem; }
+  .name-field label { min-width: auto; text-align: left; display: inline-block; width: fit-content; }
+}
+@media print {
+  .nav-section, .back-top, .legend, .fade-overlay, .toggle-bible, .name-form-container, .btn-reset { display: none; }
+  .bible-text { max-height: none; }
+  .script-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="logo-container">
+    <img src="data:image/png;base64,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" alt="Catequesis Prematrimonial">
+  </div>
+  <div class="subtitle">Catequesis Prematrimonial</div>
+  <h1>Guiones NT News</h1>
+  <p class="parish">Parroquia San Nicolás de Tolentino</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:var(--presentador-bg)"></div>Presentador</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--presentadora-bg)"></div>Presentadora</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--reportero-bg)"></div>Reportero</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--reportera-bg)"></div>Reportera</div>
+</div>
+
+<nav class="nav-section">
+  <h2>Selecciona un guion</h2>
+  <div class="nav-grid">
+    <a class="nav-card" href="#guion-1"><div class="nav-num">1</div><div class="nav-card-text"><h3>La Anunciación</h3><div class="ref">Lucas 1, 26-39</div></div></a>
+    <a class="nav-card" href="#guion-2"><div class="nav-num">2</div><div class="nav-card-text"><h3>Jesús Escoge a Sus Discípulos</h3><div class="ref">Mateo 10, 1-25</div></div></a>
+    <a class="nav-card" href="#guion-3"><div class="nav-num">3</div><div class="nav-card-text"><h3>La Muerte de Jesús</h3><div class="ref">Mateo 27, 32-56</div></div></a>
+    <a class="nav-card" href="#guion-4"><div class="nav-num">4</div><div class="nav-card-text"><h3>La Resurrección de Jesús</h3><div class="ref">Juan 20, 1-21</div></div></a>
+    <a class="nav-card" href="#guion-5"><div class="nav-num">5</div><div class="nav-card-text"><h3>Hechos de los Apóstoles</h3><div class="ref">Hechos 2, 14-47</div></div></a>
+  </div>
+</nav>
+
+<!-- ==================== GUION 1 ==================== -->
+<section class="guion-section" id="guion-1">
+  <div class="section-header"><div class="section-num">1</div><div class="section-title-group"><h2>La Anunciación</h2><div class="bible-ref">Lucas 1, 26-39</div></div></div>
+  <div class="bible-text" id="bible-1">
+    <p><strong>26.</strong> Al sexto mes fue enviado por Dios el ángel Gabriel a una ciudad de Galilea, llamada Nazaret, <strong>27.</strong> a una virgen desposada con un hombre llamado José, de la casa de David; el nombre de la virgen era María.</p>
+    <p><strong>28.</strong> Y entrando, le dijo: «Alégrate, llena de gracia, el Señor está contigo.»</p>
+    <p><strong>29.</strong> Ella se conturbó por estas palabras, y discurría qué significaría aquel saludo.</p>
+    <p><strong>30.</strong> El ángel le dijo: «No temas, María, porque has hallado gracia delante de Dios; <strong>31.</strong> vas a concebir en el seno y vas a dar a luz un hijo, a quien pondrás por nombre Jesús.</p>
+    <p><strong>32.</strong> Él será grande y será llamado Hijo del Altísimo, y el Señor Dios le dará el trono de David, su padre; <strong>33.</strong> reinará sobre la casa de Jacob por los siglos y su reino no tendrá fin.»</p>
+    <p><strong>34.</strong> María respondió al ángel: «¿Cómo será esto, puesto que no conozco varón?»</p>
+    <p><strong>35.</strong> El ángel le respondió: «El Espíritu Santo vendrá sobre ti y el poder del Altísimo te cubrirá con su sombra; por eso el que ha de nacer será santo y será llamado Hijo de Dios.</p>
+    <p><strong>36.</strong> Mira, también Isabel, tu pariente, ha concebido un hijo en su vejez, y este es ya el sexto mes de aquella que llamaban estéril, <strong>37.</strong> porque ninguna cosa es imposible para Dios.»</p>
+    <p><strong>38.</strong> Dijo María: «He aquí la esclava del Señor; hágase en mí según tu palabra.» Y el ángel dejándola se fue.</p>
+    <p><strong>39.</strong> En aquellos días, se levantó María y se fue con prontitud a la región montañosa, a una ciudad de Judá.</p>
+    <div class="fade-overlay"><button class="toggle-bible" onclick="toggleBible('bible-1')">Leer pasaje completo ▾</button></div>
+  </div>
+
+  <div class="name-form-container" id="form-1">
+    <h3>👥 Asignar actores para este guion</h3>
+    <p>Ingresa los nombres de los 4 participantes. Solo se usan en esta sesión.</p>
+    <div class="name-field"><label style="background:var(--presentador-bg)">Presentador</label><input type="text" id="g1-presentador" placeholder="Nombre del presentador"></div>
+    <div class="name-field"><label style="background:var(--presentadora-bg)">Presentadora</label><input type="text" id="g1-presentadora" placeholder="Nombre de la presentadora"></div>
+    <div class="name-field"><label style="background:var(--reportero-bg)">Reportero</label><input type="text" id="g1-reportero" placeholder="Nombre del reportero"></div>
+    <div class="name-field"><label style="background:var(--reportera-bg)">Reportera</label><input type="text" id="g1-reportera" placeholder="Nombre de la reportera"></div>
+    <button class="btn-start" onclick="activateGuion(1)">🎬 Personalizar guion</button>
+  </div>
+
+  <div id="script-area-1" class="hidden">
+    <button class="btn-reset" onclick="resetGuion(1)">🔄 Cambiar nombres</button>
+    <div class="active-names" id="names-bar-1"></div>
+    <div class="script-label">Guion Dramatizado</div>
+    <div class="script-cards" id="cards-1">
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:00 – 0:10</span></div><div class="script-dialog">Muy buenas tardes a toda nuestra audiencia, buenas tardes a {presentadora}, bienvenidos a NT News, su fuente de información. Hoy en nuestra edición con una noticia de última hora que se está desarrollando en la región de Galilea.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">0:10 – 0:25</span></div><div class="script-dialog">Así es, {presentador}, nuestras fuentes informan que se ha llevado a cabo un hecho que tiene asombrados a todos los habitantes de la zona y alrededores. Un evento sin precedentes ha ocurrido en la humilde ciudad de Nazaret. Tenemos al equipo periodístico desplegado en la zona. Vamos de inmediato con nuestros corresponsales.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">0:25 – 0:30</span></div><div class="script-dialog">{reportero}, buenas noches. ¿Cuál es la situación a esta hora? ¿Qué se sabe del suceso?</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">0:30 – 0:55</span></div><div class="script-dialog">{presentadora}, {presentador}, buenas tardes. La situación aquí en Nazaret es de absoluta sorpresa. Estamos apostados frente a la casa de una joven lugareña, a quien llaman María, hemos podido averiguar que está comprometida con un artesano llamado José, carpintero él, descendiente del rey David.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">0:55 – 1:15</span></div><div class="script-dialog">Según fuentes allegadas, hace apenas unos momentos, un enviado que se identificó como "Gabriel", un ángel del Señor, se presentó en este lugar. La descripción es impactante. Vecinos del sector hablan de una presencia luminosa que causó, como es de esperarse, una gran turbación inicial en la joven.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">1:15 – 1:30</span></div><div class="script-dialog">{reportera}, entendemos la conmoción. ¿Pero qué se sabe del contenido del mensaje? ¿Por qué esta visita?</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">1:30 – 1:55</span></div><div class="script-dialog">{presentadora}, el mensaje es el hecho noticioso que nos ocupa. El enviado Gabriel, según hemos podido confirmar, le anunció a María que ha "encontrado el favor de Dios" y que en atención a ello, "concebirá y dará a luz un hijo". El nombre que se le ha instruido ponerle es Jesús, Dios Salva.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">1:55 – 2:05</span></div><div class="script-dialog">{reportero}. Pero la información que manejamos en estudio sugiere que hay detalles aún más trascendentales sobre la identidad de este niño. Tenemos a nuestra reportera, que ha investigado los detalles de este anuncio.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">2:05 – 2:10</span></div><div class="script-dialog">{reportera}, adelante, ¿qué más implica este anuncio?</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:10 – 2:40</span></div><div class="script-dialog">{presentadora}, {presentador}; la información es transcendental y de una magnitud profética inmensa. El Ángel no solo anunció un nacimiento, sino que afirmó, que el niño y cito, "será grande, llamado Hijo del Altísimo" y que "el Señor Dios le dará el trono de David, su antepasado", con un "reinado que no tendrá fin".</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:40 – 3:00</span></div><div class="script-dialog">Ante la lógica pregunta de María: "¿Cómo puede ser eso, si no conozco varón?", la respuesta del Ángel fue contundente: "El Espíritu Santo descenderá sobre ti". Se trata, pues, de una concepción milagrosa, fuera de lo natural. Como señal, el ángel mencionó que su parienta Isabel, conocida por su esterilidad, ya está en su sexto mes. La fuente concluyó: "Para Dios, nada es imposible".</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">3:00 – 3:20</span></div><div class="script-dialog">Increíble. {reportera}, {reportero}, gracias por este completo reporte desde Nazaret. La información final que nos llega es que la joven María ha aceptado esta misión divina. Sus palabras exactas fueron: "Yo soy la servidora del Señor, hágase en mí tal como has dicho".</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">3:20 – 3:30</span></div><div class="script-dialog">Una noticia que, sin duda, redefine la historia de la salvación de la humanidad. Estaremos muy atentos al desarrollo de este hecho y a las reacciones en Jerusalén, a las reacciones de María, Isabel y también de la comunidad de María. Gracias por acompañarnos en NT News. Buenas tardes.</div></div>
+    </div>
+  </div>
+  <div class="back-top"><a href="#top">↑ Volver al inicio</a></div>
+</section>
+
+<!-- ==================== GUION 2 ==================== -->
+<section class="guion-section" id="guion-2">
+  <div class="section-header"><div class="section-num">2</div><div class="section-title-group"><h2>Jesús Escoge a Sus Discípulos</h2><div class="bible-ref">Mateo 10, 1-25</div></div></div>
+  <div class="bible-text" id="bible-2">
+    <p><strong>1.</strong> Y llamando a sus doce discípulos, les dio poder sobre los espíritus inmundos para expulsarlos, y para curar toda enfermedad y toda dolencia.</p>
+    <p><strong>2.</strong> Los nombres de los doce Apóstoles son éstos: primero Simón, llamado Pedro, y su hermano Andrés; Santiago el de Zebedeo y su hermano Juan; <strong>3.</strong> Felipe y Bartolomé; Tomás y Mateo el publicano; Santiago el de Alfeo y Tadeo; <strong>4.</strong> Simón el Cananeo y Judas el Iscariote, el mismo que le entregó.</p>
+    <p><strong>5.</strong> A estos doce envió Jesús, después de darles estas instrucciones: «No toméis camino de gentiles ni entréis en ciudad de samaritanos; <strong>6.</strong> dirigíos más bien a las ovejas perdidas de la casa de Israel.</p>
+    <p><strong>7.</strong> Id proclamando que el Reino de los Cielos está cerca. <strong>8.</strong> Curad enfermos, resucitad muertos, purificad leprosos, expulsad demonios. Gratis lo recibisteis; dadlo gratis.</p>
+    <p><strong>9.</strong> No os procuréis oro, ni plata, ni calderilla en vuestras fajas; <strong>10.</strong> ni alforja para el camino, ni dos túnicas, ni sandalias, ni bastón; porque el obrero merece su sustento.</p>
+    <p><strong>11.</strong> «En la ciudad o pueblo en que entréis, informaos de quién hay en él digno, y quedaos allí hasta que salgáis. <strong>12.</strong> Al entrar en la casa, saludadla. <strong>13.</strong> Si la casa es digna, llegue a ella vuestra paz; mas si no es digna, vuestra paz se vuelva a vosotros. <strong>14.</strong> Y si no se os recibe ni se escuchan vuestras palabras, salid de la casa o de la ciudad aquella sacudiendo el polvo de vuestros pies.</p>
+    <p><strong>15.</strong> Yo os aseguro: el día del Juicio habrá menos rigor para la tierra de Sodoma y Gomorra que para aquella ciudad.</p>
+    <p><strong>16.</strong> «Mirad que yo os envío como ovejas en medio de lobos. Sed, pues, prudentes como las serpientes, y sencillos como las palomas. <strong>17.</strong> Guardaos de los hombres, porque os entregarán a los tribunales y os azotarán en sus sinagogas; <strong>18.</strong> y por mi causa seréis llevados ante gobernadores y reyes, para que deis testimonio ante ellos y ante los gentiles. <strong>19.</strong> Mas cuando os entreguen, no os preocupéis de cómo o qué vais a hablar. Lo que tengáis que hablar se os comunicará en aquel momento. <strong>20.</strong> Porque no seréis vosotros los que hablaréis, sino el Espíritu de vuestro Padre el que hablará en vosotros.</p>
+    <p><strong>21.</strong> «Entregará a la muerte hermano a hermano y padre a hijo; se levantarán hijos contra padres y los matarán. <strong>22.</strong> Y seréis odiados de todos por causa de mi nombre; pero el que persevere hasta el fin, ése se salvará.</p>
+    <p><strong>23.</strong> «Cuando os persigan en una ciudad huid a otra, y si también en ésta os persiguen, marchaos a otra. Yo os aseguro: no acabaréis de recorrer las ciudades de Israel antes que venga el Hijo del hombre. <strong>24.</strong> «No está el discípulo por encima del maestro, ni el siervo por encima de su amo.</p>
+    <p><strong>25.</strong> Ya le basta al discípulo ser como su maestro, y al siervo como su amo. Si al dueño de la casa le han llamado Beelzebul, ¡cuánto más a sus domésticos!</p>
+    <div class="fade-overlay"><button class="toggle-bible" onclick="toggleBible('bible-2')">Leer pasaje completo ▾</button></div>
+  </div>
+  <div class="name-form-container" id="form-2">
+    <h3>👥 Asignar actores para este guion</h3>
+    <p>Ingresa los nombres de los 4 participantes. Solo se usan en esta sesión.</p>
+    <div class="name-field"><label style="background:var(--presentador-bg)">Presentador</label><input type="text" id="g2-presentador" placeholder="Nombre del presentador"></div>
+    <div class="name-field"><label style="background:var(--presentadora-bg)">Presentadora</label><input type="text" id="g2-presentadora" placeholder="Nombre de la presentadora"></div>
+    <div class="name-field"><label style="background:var(--reportero-bg)">Reportero</label><input type="text" id="g2-reportero" placeholder="Nombre del reportero"></div>
+    <div class="name-field"><label style="background:var(--reportera-bg)">Reportera</label><input type="text" id="g2-reportera" placeholder="Nombre de la reportera"></div>
+    <button class="btn-start" onclick="activateGuion(2)">🎬 Personalizar guion</button>
+  </div>
+  <div id="script-area-2" class="hidden">
+    <button class="btn-reset" onclick="resetGuion(2)">🔄 Cambiar nombres</button>
+    <div class="active-names" id="names-bar-2"></div>
+    <div class="script-label">Guion Dramatizado</div>
+    <div class="script-cards" id="cards-2">
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:00 – 0:15</span></div><div class="script-dialog">Buenas tardes a la audiencia {presentadora} que nos acompaña a esta hora. Comenzamos con noticias de último momento que llegan desde la región de Galilea. Un movimiento local acaba de dar un paso estratégico que está causando conmoción.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">0:15 – 0:30</span></div><div class="script-dialog">Así es {presentador}. El líder itinerante, Jesús de Nazaret, ha formalizado su círculo íntimo. Ha seleccionado y comisionado a doce hombres, dándoles un nuevo título: "Apóstoles", que según explican ellos, significa "enviados".</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:30 – 0:40</span></div><div class="script-dialog">Pero no se trata solamente de un título. Les ha transferido una autoridad "especial", no proviene de autoridad civil, ha sido un hecho sin precedentes. Tenemos a nuestro equipo en vivo en el terreno. Vamos con nuestra reportera en Cafarnaúm. {reportera}</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">0:40 – 1:05</span></div><div class="script-dialog">Gracias. {presentador} Lo que hemos presenciado es una transferencia de poder explícita. Este líder ha otorgado a estos doce la autoridad sobre lo que él llama "espíritus inmundos" y, textualmente, la capacidad de "sanar toda enfermedad y toda dolencia".</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">1:05 – 1:25</span></div><div class="script-dialog">Y las órdenes de la misión son aún más impactantes: "Sanen enfermos, resuciten muertos, limpien leprosos, expulsen demonios". Les ha dicho. Todo bajo una premisa: "Gratis lo han recibido, denlo gratis".</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">1:25 – 1:35</span></div><div class="script-dialog">Resucitar muertos. Una declaración increíble. Pero, ¿cuál es el objetivo de esta misión? Nuestro reportero en el campo tiene los detalles de la noticia.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">1:35 – 1:55</span></div><div class="script-dialog">Se trata de una labor más que austera jamás registrada, casi inverosímil. La orden es "cero equipaje". Se les ha recomendado no llevar oro, plata u otra forma de pago. Ni alforjas, ni dos túnicas, ni sandalias de repuesto, ni bastón. La directriz es depender totalmente de la hospitalidad de la gente que visiten, bajo el entendido de que "el obrero es digno de su alimento".</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">1:55 – 2:10</span></div><div class="script-dialog">También se les ha instruido en caso de recibir rechazo. Si una ciudad no los recibe, deben "sacudirse el polvo de los pies". El líder llamado Jesús les advirtió que el juicio para esa ciudad será "más tolerable para Sodoma y Gomorra" que para ellos.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">2:10 – 2:20</span></div><div class="script-dialog">El tono de este despliegue fue aún más allá. Entendemos que el envío vino con una advertencia elocuente y extrema.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:20 – 2:35</span></div><div class="script-dialog">Absolutamente. Fue una de las partes más impactantes del discurso. La cita exacta fue: "Los envío como a ovejas en medio de lobos". Les aconsejó ser "prudentes como serpientes e inocentes como palomas".</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">2:35 – 2:50</span></div><div class="script-dialog">También les advirtió y fue enfático al afirmar de la persecución sistemática de que serán objeto. Dijo que serán azotados en sinagogas y llevados ante gobernadores, las autoridades de la ciudad.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">2:50 – 3:00</span></div><div class="script-dialog">Al terminar su mensaje les ha dicho que deben estar tranquilos porque no serán ellos quienes hablen, sino que será el Espíritu Santo el que hablará por ellos. Y quien se mantenga firme hasta el final verá el triunfo, se salvará.</div></div>
+    </div>
+  </div>
+  <div class="back-top"><a href="#top">↑ Volver al inicio</a></div>
+</section>
+
+<!-- ==================== GUION 3 ==================== -->
+<section class="guion-section" id="guion-3">
+  <div class="section-header"><div class="section-num">3</div><div class="section-title-group"><h2>La Muerte de Jesús</h2><div class="bible-ref">Mateo 27, 32-56</div></div></div>
+  <div class="bible-text" id="bible-3">
+    <p><strong>33.</strong> Llegados a un lugar llamado Gólgota, esto es, «Calvario», <strong>34.</strong> le dieron a beber vino mezclado con hiel; pero él, después de probarlo, no quiso beberlo.</p>
+    <p><strong>35.</strong> Una vez que le crucificaron, se repartieron sus vestidos, echando a suertes. <strong>36.</strong> Y se quedaron sentados allí para custodiarle. <strong>37.</strong> Sobre su cabeza pusieron, por escrito, la causa de su condena: «Este es Jesús, el Rey de los judíos.» <strong>38.</strong> Y al mismo tiempo que a él crucifican a dos salteadores, uno a la derecha y otro a la izquierda.</p>
+    <p><strong>39.</strong> Los que pasaban por allí le insultaban, meneando la cabeza y diciendo: <strong>40.</strong> «Tú que destruyes el Santuario y en tres días lo levantas, ¡sálvate a ti mismo, si eres Hijo de Dios, y baja de la cruz!»</p>
+    <p><strong>41.</strong> Igualmente los sumos sacerdotes junto con los escribas y los ancianos se burlaban de él diciendo: <strong>42.</strong> «A otros salvó y a sí mismo no puede salvarse. Rey de Israel es: que baje ahora de la cruz, y creeremos en él. <strong>43.</strong> Ha puesto su confianza en Dios; que le salve ahora, si es que de verdad le quiere; ya que dijo: "Soy Hijo de Dios."» <strong>44.</strong> De la misma manera le injuriaban también los salteadores crucificados con él.</p>
+    <p><strong>45.</strong> Desde la hora sexta hubo oscuridad sobre toda la tierra hasta la hora nona. <strong>46.</strong> Y alrededor de la hora nona clamó Jesús con fuerte voz: «¡Elí, Elí! ¿lemá sabactaní?», esto es: «¡Dios mío, Dios mío! ¿por qué me has abandonado?» <strong>47.</strong> Al oírlo algunos de los que estaban allí decían: «A Elías llama éste.»</p>
+    <p><strong>48.</strong> Y enseguida uno de ellos fue corriendo a tomar una esponja, la empapó en vinagre y, sujetándola a una caña, le ofrecía de beber. <strong>49.</strong> Pero los otros dijeron: «Deja, vamos a ver si viene Elías a salvarle.»</p>
+    <p><strong>50.</strong> Pero Jesús, dando de nuevo un fuerte grito, exhaló el espíritu.</p>
+    <p><strong>51.</strong> En esto, el velo del Santuario se rasgó en dos, de arriba abajo; tembló la tierra y las rocas se hendieron. <strong>52.</strong> Se abrieron los sepulcros, y muchos cuerpos de santos difuntos resucitaron. <strong>53.</strong> Y, saliendo de los sepulcros después de la resurrección de él, entraron en la Ciudad Santa y se aparecieron a muchos.</p>
+    <p><strong>54.</strong> Por su parte, el centurión y los que con él estaban guardando a Jesús, al ver el terremoto y lo que pasaba, se llenaron de miedo y dijeron: «Verdaderamente éste era Hijo de Dios.»</p>
+    <p><strong>55.</strong> Había allí muchas mujeres mirando desde lejos, aquellas que habían seguido a Jesús desde Galilea para servirle. <strong>56.</strong> Entre ellas estaban María Magdalena, María la madre de Santiago y de José, y la madre de los hijos de Zebedeo.</p>
+    <div class="fade-overlay"><button class="toggle-bible" onclick="toggleBible('bible-3')">Leer pasaje completo ▾</button></div>
+  </div>
+  <div class="name-form-container" id="form-3">
+    <h3>👥 Asignar actores para este guion</h3>
+    <p>Ingresa los nombres de los 4 participantes. Solo se usan en esta sesión.</p>
+    <div class="name-field"><label style="background:var(--presentador-bg)">Presentador</label><input type="text" id="g3-presentador" placeholder="Nombre del presentador"></div>
+    <div class="name-field"><label style="background:var(--presentadora-bg)">Presentadora</label><input type="text" id="g3-presentadora" placeholder="Nombre de la presentadora"></div>
+    <div class="name-field"><label style="background:var(--reportero-bg)">Reportero</label><input type="text" id="g3-reportero" placeholder="Nombre del reportero"></div>
+    <div class="name-field"><label style="background:var(--reportera-bg)">Reportera</label><input type="text" id="g3-reportera" placeholder="Nombre de la reportera"></div>
+    <button class="btn-start" onclick="activateGuion(3)">🎬 Personalizar guion</button>
+  </div>
+  <div id="script-area-3" class="hidden">
+    <button class="btn-reset" onclick="resetGuion(3)">🔄 Cambiar nombres</button>
+    <div class="active-names" id="names-bar-3"></div>
+    <div class="script-label">Guion Dramatizado</div>
+    <div class="script-cards" id="cards-3">
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:00 – 0:15</span></div><div class="script-dialog">Muy buenas tardes. Bienvenidos a NT News. Interrumpimos nuestra cobertura para llevarles una noticia de última hora. Buenas tardes {presentadora}.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">0:15 – 0:30</span></div><div class="script-dialog">Así es, {presentador}. Tras un juicio extraordinariamente rápido y polémico esta madrugada, el hombre conocido como Jesús de Nazaret, fue sentenciado por el Prefecto Poncio Pilato a morir en la cruz.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:30 – 0:40</span></div><div class="script-dialog">Tenemos a nuestros equipos desplegados en el lugar de la ejecución, el Gólgota, también conocido como lugar de la "Calavera". Conectamos en vivo con nuestro reportero {reportero} que nos describe para la audiencia la situación.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">0:40 – 1:05</span></div><div class="script-dialog">{presentadora}, {presentador}, el ambiente es de bastante conmoción. La cohorte romana tiene bajo control la muchedumbre, hasta ahora. La procesión hasta aquí fue tumultuosa. El reo, Jesús, colapsó varias veces bajo el peso del madero transversal, el patibulum.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">1:05 – 1:25</span></div><div class="script-dialog">Los soldados, para acelerar el proceso de crucifixión, tuvieron que recurrir a la ayuda de un transeúnte que pasaba por allí, a un peregrino que venía del campo, un hombre llamado Simón de Cirene, a cargar el instrumento de ejecución. Jesús en este preciso momento ya ha sido puesto en la cruz, junto a otros dos condenados, conocidos por insurgentes.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">1:25 – 1:40</span></div><div class="script-dialog">{reportero}, entendemos que hay una controversia que está ocurriendo allí mismo, relacionada con la inscripción oficial en la cruz. Nuestra corresponsal, está más cerca de los espectadores y las autoridades religiosas. {reportera}, ¿qué está pasando?</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">1:40 – 2:05</span></div><div class="script-dialog">{presentadora}, así es. Hay un conflicto entre autoridades en pleno desarrollo. Los principales sacerdotes están protestando airadamente ante los oficiales romanos. La placa oficial, el titulus, dice "Jesús de Nazaret, Rey de los Judíos" en tres idiomas.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:05 – 2:30</span></div><div class="script-dialog">Los líderes exigen que se cambie a "Él dijo: Soy Rey de los Judíos", pero los romanos, en una clara muestra de autoridad, se niegan. Mientras tanto, el drama humano es de profundo dolor. Un grupo de mujeres, seguidoras, venidas desde Nazaret, están aquí, observando a distancia, se les puede ver completamente devastadas.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">2:30 – 2:50</span></div><div class="script-dialog">Hemos sido testigos de diálogos increíbles. Mientras los soldados echaban suertes por su túnica... sí, ¡echaban dados por su ropa al pie de la cruz. Jesús, en agonía, dijo: "Padre, perdónalos". E incluso tuvo una conversación con uno de los criminales a su lado, prometiéndole el "paraíso".</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">2:50 – 3:00</span></div><div class="script-dialog">Perdón, {reportera}, {reportero}. Estamos recibiendo informes extraordinarios no solo desde su ubicación, sino de toda la ciudad. ¿Qué está pasando con la claridad del día? Nuestros equipos en el estudio reportan que el sol está... ocultándose, casi desapareciendo…</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">3:00 – 3:20</span></div><div class="script-dialog">¡No hay explicación para esto, {presentador}! ¡Son las tres de la tarde, la "hora nona", y ha caído una oscuridad absoluta! No es una nube, no es un eclipse normal. ¡El sol se ha apagado dice la multitud, en un vaivén de emociones pasan de la burla al pánico. ¡Se oyen gritos! Por todo el lugar vive un desconcierto.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">3:20 – 3:45</span></div><div class="script-dialog">¡La incertidumbre es total!... ¡Esperen!... Jesús acaba de gritar. Un lamento en arameo... "Eloi, Eloi...". Y ahora... acaba de decir "Consumado es" y ha terminado diciendo: "Padre, en tus manos encomiendo mi espíritu". Hay silencio generalizado de la muchedumbre... El hombre ha inclinado la cabeza. Ha muerto.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">3:45 – 3:55</span></div><div class="script-dialog">¡Y AHORA! ¡AHORA MISMO! Un terremoto {presentador}, ¡el suelo se está moviendo! ¡Es un temblor violento! ¡Las rocas se están partiendo! ¡Es... es aterrador! ¡Estamos en vivo durante un terremoto en el Gólgota!</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">3:55 – 4:05</span></div><div class="script-dialog">{reportera}, {reportero}, ¡pónganse a salvo! ¡Es una locura! ¿Cuál es la reacción oficial? ¿La reacción de los soldados?</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">4:05 – 4:25</span></div><div class="script-dialog">{presentadora}, acabo de presenciar que el centurión. El oficial romano a cargo de esta ejecución... un veterano endurecido. Dijo: "lo vi caer de rodillas. Lo escuché gritar por encima del caos: '¡Verdaderamente, este hombre era Hijo de Dios!'"</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">4:25 – 4:40</span></div><div class="script-dialog">Y la multitud... la misma multitud que pedía su crucifixión hace horas, ahora se golpea el pecho y huye de la colina, aterrorizada por lo que han visto.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">4:40 – 4:55</span></div><div class="script-dialog">Increíble. {reportera}, {reportero}, gracias por esa valiente cobertura en condiciones extremas. Una ejecución que se ha llevado a cabo, oscuridad total y un terremoto. Jerusalén está en shock.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">4:55 – 5:10</span></div><div class="script-dialog">Nuestros equipos en el Templo también reportan daños estructurales; nos confirman que el velo principal del santuario, una cortina de varios pisos de altura, se ha rasgado de arriba a abajo. Las réplicas de esta tarde apenas comienzan. Quédense en sintonía de NT News, seguiremos informando. Esperen nuestro próximo boletín.</div></div>
+    </div>
+  </div>
+  <div class="back-top"><a href="#top">↑ Volver al inicio</a></div>
+</section>
+
+<!-- ==================== GUION 4 ==================== -->
+<section class="guion-section" id="guion-4">
+  <div class="section-header"><div class="section-num">4</div><div class="section-title-group"><h2>La Resurrección de Jesús</h2><div class="bible-ref">Juan 20, 1-21</div></div></div>
+  <div class="bible-text" id="bible-4">
+    <p><strong>1.</strong> El primer día de la semana va María Magdalena de madrugada al sepulcro cuando todavía estaba oscuro, y ve la piedra quitada del sepulcro. <strong>2.</strong> Echa a correr y llega donde Simón Pedro y donde el otro discípulo a quien Jesús quería y les dice: «Se han llevado del sepulcro al Señor, y no sabemos dónde le han puesto.»</p>
+    <p><strong>3.</strong> Salieron Pedro y el otro discípulo, y se encaminaron al sepulcro. <strong>4.</strong> Corrían los dos juntos, pero el otro discípulo corrió por delante más rápido que Pedro, y llegó primero al sepulcro. <strong>5.</strong> Se inclinó y vio las vendas en el suelo; pero no entró. <strong>6.</strong> Llega también Simón Pedro siguiéndole, entra en el sepulcro y ve las vendas en el suelo, <strong>7.</strong> y el sudario que cubrió su cabeza, no junto a las vendas, sino plegado en un lugar aparte.</p>
+    <p><strong>8.</strong> Entonces entró también el otro discípulo, el que había llegado el primero al sepulcro; vio y creyó, <strong>9.</strong> pues hasta entonces no habían comprendido que según la Escritura Jesús debía resucitar de entre los muertos. <strong>10.</strong> Los discípulos, entonces, volvieron a casa.</p>
+    <p><strong>11.</strong> Estaba María junto al sepulcro fuera llorando. Y mientras lloraba se inclinó hacia el sepulcro, <strong>12.</strong> y ve dos ángeles de blanco, sentados donde había estado el cuerpo de Jesús, uno a la cabecera y otro a los pies. <strong>13.</strong> Dícenle ellos: «Mujer, ¿por qué lloras?» Ella les respondió: «Porque se han llevado a mi Señor, y no sé dónde le han puesto.»</p>
+    <p><strong>14.</strong> Dicho esto, se volvió y vio a Jesús, de pie, pero no sabía que era Jesús.</p>
+    <p><strong>15.</strong> Le dice Jesús: «Mujer, ¿por qué lloras? ¿A quién buscas?» Ella, pensando que era el encargado del huerto, le dice: «Señor, si tú lo has llevado, dime dónde lo has puesto, y yo me lo llevaré.» <strong>16.</strong> Jesús le dice: «María.» Ella se vuelve y le dice en hebreo: «Rabbuní» — que quiere decir: «Maestro» —. <strong>17.</strong> Dícele Jesús: «No me toques, que todavía no he subido al Padre. Pero vete donde mis hermanos y diles: Subo a mi Padre y vuestro Padre, a mi Dios y vuestro Dios.»</p>
+    <p><strong>18.</strong> Fue María Magdalena y dijo a los discípulos que había visto al Señor y que había dicho estas palabras.</p>
+    <p><strong>19.</strong> Al atardecer de aquel día, el primero de la semana, estando cerradas, por miedo a los judíos, las puertas del lugar donde se encontraban los discípulos, se presentó Jesús en medio de ellos y les dijo: «La paz con vosotros.» <strong>20.</strong> Dicho esto, les mostró las manos y el costado. Los discípulos se alegraron de ver al Señor. <strong>21.</strong> Jesús les dijo otra vez: «La paz con vosotros. Como el Padre me envió, también yo os envío.»</p>
+    <div class="fade-overlay"><button class="toggle-bible" onclick="toggleBible('bible-4')">Leer pasaje completo ▾</button></div>
+  </div>
+  <div class="name-form-container" id="form-4">
+    <h3>👥 Asignar actores para este guion</h3>
+    <p>Ingresa los nombres de los 4 participantes. Solo se usan en esta sesión.</p>
+    <div class="name-field"><label style="background:var(--presentador-bg)">Presentador</label><input type="text" id="g4-presentador" placeholder="Nombre del presentador"></div>
+    <div class="name-field"><label style="background:var(--presentadora-bg)">Presentadora</label><input type="text" id="g4-presentadora" placeholder="Nombre de la presentadora"></div>
+    <div class="name-field"><label style="background:var(--reportero-bg)">Reportero</label><input type="text" id="g4-reportero" placeholder="Nombre del reportero"></div>
+    <div class="name-field"><label style="background:var(--reportera-bg)">Reportera</label><input type="text" id="g4-reportera" placeholder="Nombre de la reportera"></div>
+    <button class="btn-start" onclick="activateGuion(4)">🎬 Personalizar guion</button>
+  </div>
+  <div id="script-area-4" class="hidden">
+    <button class="btn-reset" onclick="resetGuion(4)">🔄 Cambiar nombres</button>
+    <div class="active-names" id="names-bar-4"></div>
+    <div class="script-label">Guion Dramatizado</div>
+    <div class="script-cards" id="cards-4">
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:10 – 0:25</span></div><div class="script-dialog">Con las buenas tardes saludamos a la audiencia que nos ve. Interrumpimos nuestra programación habitual para dar una noticia que tiene en expectativa a Jerusalén. Lo que parecía el final de una historia hace tres días, parece ser solo el comienzo de un misterio inexplicable. Buenas tardes {presentadora}.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">0:25 – 0:40</span></div><div class="script-dialog">Así es, {presentador}. Tres días después de la crucifixión de Jesús de Nazaret, el desconcierto se ha desatado. La tumba donde fue sepultado... está vacía. Hacemos contacto inmediato con nuestro reportero {reportero}, quien está en el lugar de los hechos. ¿Cuál es la situación?</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">0:40 – 1:00</span></div><div class="script-dialog">{presentadora}, la escena aquí es de total confusión. Esta mañana, muy temprano, María Magdalena, una de las seguidoras de Jesús, llegó a este sepulcro y encontró la pesada piedra circular que sellaba la entrada de la tumba removida.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">1:00 – 1:10</span></div><div class="script-dialog">{reportero}, ¿cuáles son los hechos? ¿Se habla de un robo? ¿Qué dicen las autoridades? ¿Dónde está el cuerpo?</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">1:10 – 1:35</span></div><div class="script-dialog">Ese es el misterio, {presentador}. El cuerpo NO está. Pero esto no parece un robo común. Logramos confirmar que dos de sus discípulos principales, Simón Pedro y otro conocido como "el discípulo amado", corrieron hasta aquí. Tuvimos la oportunidad de entrevistarlos. Esto nos dijeron:</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">1:35 – 1:50</span></div><div class="script-dialog">Es desconcertante: encontramos los lienzos de lino con los que fue envuelto el cuerpo en el suelo, pero el sudario, el paño que cubría su rostro, no estaba tirado. Estaba muy bien enrollado y puesto aparte. Sin duda una escena que ha dejado a Pedro y a Juan, "atónitos" ante los acontecimientos.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">1:50 – 2:05</span></div><div class="script-dialog">Es un evento muy peculiar sin duda. Pero {reportera}, la noticia no termina con la tumba vacía. Nuestros informes sugieren que hay testimonios de presencia en varios lugares cercanos. Vamos con nuestra reportera que está cubriendo el lado humano de esta noticia.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:05 – 2:25</span></div><div class="script-dialog">{presentadora}, {presentador}. El ambiente aquí es de zozobra, de temor. Los discípulos están resguardados (señala una puerta cerrada) por temor a las autoridades. Pero también hay que decir que el miedo está siendo superado por el asombro.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:25 – 2:40</span></div><div class="script-dialog">La primera testigo, María Magdalena, afirma que después de que Pedro y Juan se fueron, ella se quedó llorando junto a la tumba. Primero, dice haber visto ángeles. Y luego, dice que habló con un hombre que confundió con el jardinero.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">2:40 – 2:50</span></div><div class="script-dialog">¿Explícanos de qué se trata la intervención del jardinero? Y cuál es su relación con los acontecimientos.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:50 – 3:00</span></div><div class="script-dialog">{presentador}, según su testimonio, ese hombre la llamó por su nombre: "¡María!". Y ella lo reconoció. Era Jesús. Es su declaración a los discípulos y a quienes la escuchan y la están repitiendo todos: "¡He visto al Señor!".</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">3:00 – 3:20</span></div><div class="script-dialog">Pero la noticia de ÚLTIMO MINUTO, que acaba de ocurrir mientras los discípulos estaban encerrados aquí... fuentes fidedignas nos aseguran que Jesús mismo se ha aparecido dentro de la habitación, mientras estaba cerrada. Les mostró sus manos y su costado. El temor en el ambiente se convirtió en alegría inmensa. Continuamos en el sitio de la noticia, estaremos atentos a más novedades.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">3:20 – 3:30</span></div><div class="script-dialog">Increíble. {reportera}, {reportero}, gracias. Lo resumimos: Una tumba vacía, lienzos doblados y ahora, múltiples testimonios de la presencia de un hombre que se creía muerto y no lo estaba, incluyendo que se hecho presente incluso a puertas cerradas.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">3:30 – 3:40</span></div><div class="script-dialog">Sin duda, este no es el final de la historia. Estaremos cubriendo cada detalle de este evento que, de confirmarse, cambia absolutamente la historia de todo lo que conocemos. La resurrección. Buenas tardes.</div></div>
+    </div>
+  </div>
+  <div class="back-top"><a href="#top">↑ Volver al inicio</a></div>
+</section>
+
+<!-- ==================== GUION 5 ==================== -->
+<section class="guion-section" id="guion-5">
+  <div class="section-header"><div class="section-num">5</div><div class="section-title-group"><h2>Hechos de los Apóstoles</h2><div class="bible-ref">Hechos 2, 14-47</div></div></div>
+  <div class="bible-text" id="bible-5">
+    <p><strong>14.</strong> Entonces Pedro, con los Once a su lado, se puso de pie, alzó la voz y se dirigió a ellos diciendo: «Amigos judíos y todos los que se encuentran en Jerusalén, escúchenme, pues tengo algo que enseñarles.</p>
+    <p><strong>15.</strong> No se les ocurra pensar que estamos borrachos, pues son apenas las nueve de la mañana,</p>
+    <p><strong>16.</strong> sino que se está cumpliendo lo que anunció el profeta Joel:</p>
+    <p><strong>17.</strong> Escuchen lo que sucederá en los últimos días, dice Dios: derramaré mi Espíritu sobre cualesquiera que sean los mortales. Sus hijos e hijas profetizarán, los jóvenes tendrán visiones y los ancianos tendrán sueños proféticos.</p>
+    <p><strong>18.</strong> En aquellos días derramaré mi Espíritu sobre mis siervos y mis siervas y ellos profetizarán.</p>
+    <p><strong>19.</strong> Haré prodigios arriba en el cielo y señales milagrosas abajo en la tierra.</p>
+    <p><strong>20.</strong> El sol se convertirá en tinieblas y la luna en sangre antes de que llegue el Día grande del Señor.</p>
+    <p><strong>21.</strong> Y todo el que invoque el Nombre del Señor se salvará.</p>
+    <p><strong>22.</strong> Israelitas, escuchen mis palabras: Dios acreditó entre ustedes a Jesús de Nazaret. Hizo que realizara entre ustedes milagros, prodigios y señales que ya conocen.</p>
+    <p><strong>23.</strong> Ustedes, sin embargo, lo entregaron a los paganos para ser crucificado y morir en la cruz, y con esto se cumplió el plan que Dios tenía dispuesto.</p>
+    <p><strong>24.</strong> Pero Dios lo libró de los dolores de la muerte y lo resucitó, pues no era posible que quedase bajo el poder de la muerte.</p>
+    <p><strong>25.</strong> Escuchen lo que David decía a su respecto: Veo constantemente al Señor delante de mí; está a mi derecha para que no vacile.</p>
+    <p><strong>26.</strong> Por eso se alegra mi corazón y te alabo muy gozoso, y hasta mi cuerpo esperará en paz.</p>
+    <p><strong>27.</strong> Porque no me abandonarás en el lugar de los muertos ni permitirás que tu Santo experimente la corrupción.</p>
+    <p><strong>28.</strong> Me has dado a conocer los caminos de la vida, me colmarás de gozo con tu presencia.</p>
+    <p><strong>29.</strong> Hermanos, no voy a demostrarles que el patriarca David murió y fue sepultado: su tumba se encuentra entre nosotros hasta el día de hoy.</p>
+    <p><strong>30.</strong> Pero era profeta y Dios le había jurado que uno de sus descendientes se sentaría sobre su trono. Sabiéndolo, <strong>31.</strong> se refería a la resurrección del Mesías, viéndola de antemano, con estas palabras: no será abandonado en el lugar de los muertos, ni su cuerpo experimentará la corrupción.</p>
+    <p><strong>32.</strong> Y es un hecho que Dios resucitó a Jesús; de esto todos nosotros somos testigos.</p>
+    <p><strong>33.</strong> Después de haber sido exaltado a la derecha de Dios, ha recibido del Padre el don que había prometido, me refiero al Espíritu Santo que acaba de derramar sobre nosotros, como ustedes están viendo y oyendo.</p>
+    <p><strong>34.</strong> También es cierto que David no subió al cielo, pero estas palabras son suyas: Dijo el Señor a mi Señor: «Siéntate a mi derecha, <strong>35.</strong> hasta que ponga a tus enemigos debajo de tus pies.»</p>
+    <p><strong>36.</strong> Sepa entonces con seguridad toda la gente de Israel, que Dios ha hecho Señor y Cristo a este Jesús a quien ustedes crucificaron.»</p>
+    <p><strong>37.</strong> Al oír esto se afligieron profundamente y dijeron a Pedro y a los demás apóstoles: «¿Qué tenemos que hacer, hermanos?»</p>
+    <p><strong>38.</strong> Pedro les contestó: «Arrepiéntanse, y que cada uno de ustedes se haga bautizar en el Nombre de Jesús, el Mesías, para que sus pecados sean perdonados. Entonces recibirán el don del Espíritu Santo.</p>
+    <p><strong>39.</strong> Porque el don de Dios es para ustedes y para sus hijos, y también para todos aquellos a los que el Señor, nuestro Dios, quiera llamar, aun cuando se hayan alejado.»</p>
+    <p><strong>40.</strong> Pedro siguió insistiendo con muchos otros discursos. Los exhortaba diciendo: «Aléjense de esta generación perversa y sálvense.»</p>
+    <p><strong>41.</strong> Los que acogieron la palabra de Pedro se bautizaron, y aquel día se unieron a ellos unas tres mil personas.</p>
+    <p><strong>42.</strong> Acudían asiduamente a la enseñanza de los apóstoles, a la convivencia, a la fracción del pan y a las oraciones.</p>
+    <p><strong>43.</strong> Toda la gente sentía un santo temor, ya que los prodigios y señales milagrosas se multiplicaban por medio de los apóstoles.</p>
+    <p><strong>44.</strong> Todos los que habían creído vivían unidos; compartían todo cuanto tenían, <strong>45.</strong> vendían sus bienes y propiedades y repartían después el dinero entre todos según las necesidades de cada uno.</p>
+    <p><strong>46.</strong> Todos los días se reunían en el Templo con entusiasmo, partían el pan en sus casas y compartían sus comidas con alegría y con gran sencillez de corazón.</p>
+    <p><strong>47.</strong> Alababan a Dios y se ganaban la simpatía de todo el pueblo; y el Señor agregaba cada día a la comunidad a los que quería salvar.</p>
+    <div class="fade-overlay"><button class="toggle-bible" onclick="toggleBible('bible-5')">Leer pasaje completo ▾</button></div>
+  </div>
+  <div class="name-form-container" id="form-5">
+    <h3>👥 Asignar actores para este guion</h3>
+    <p>Ingresa los nombres de los 4 participantes. Solo se usan en esta sesión.</p>
+    <div class="name-field"><label style="background:var(--presentador-bg)">Presentador</label><input type="text" id="g5-presentador" placeholder="Nombre del presentador"></div>
+    <div class="name-field"><label style="background:var(--presentadora-bg)">Presentadora</label><input type="text" id="g5-presentadora" placeholder="Nombre de la presentadora"></div>
+    <div class="name-field"><label style="background:var(--reportero-bg)">Reportero</label><input type="text" id="g5-reportero" placeholder="Nombre del reportero"></div>
+    <div class="name-field"><label style="background:var(--reportera-bg)">Reportera</label><input type="text" id="g5-reportera" placeholder="Nombre de la reportera"></div>
+    <button class="btn-start" onclick="activateGuion(5)">🎬 Personalizar guion</button>
+  </div>
+  <div id="script-area-5" class="hidden">
+    <button class="btn-reset" onclick="resetGuion(5)">🔄 Cambiar nombres</button>
+    <div class="active-names" id="names-bar-5"></div>
+    <div class="script-label">Guion Dramatizado</div>
+    <div class="script-cards" id="cards-5">
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:00 – 0:15</span></div><div class="script-dialog">Buenas noches. Interrumpimos nuestra programación con una noticia de última hora que se desarrolla en Jerusalén. Lo que comenzó como un festival de Pentecostés se ha convertido en un fenómeno social sin precedentes.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">0:15 – 0:30</span></div><div class="script-dialog">Así es {presentador}. Reportes de sonidos de viento, lenguas de fuego y hombres hablando en múltiples idiomas extranjeros dominaron la mañana. Muchos los acusaron de estar ebrios, pero la situación ha escalado.</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">0:30 – 0:40</span></div><div class="script-dialog">Vamos en vivo al epicentro de la noticia, donde se encuentra nuestra reportera {reportera} con los detalles del discurso que lo cambió todo.</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">0:40 – 1:05</span></div><div class="script-dialog">Gracias {presentador}. La situación aquí es de absoluto asombro. El líder de los apóstoles, Pedro, tomó la palabra y refutó categóricamente las acusaciones de embriaguez. Cito: "¿Ebrios? ¡Es apenas las nueve de la mañana!"</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">1:05 – 1:25</span></div><div class="script-dialog">Inmediatamente después, vinculó los eventos de hoy con una antigua profecía de Joel, afirmando que el Espíritu de Dios se estaba derramando, causando visiones y profecías. Pero fue el centro de su discurso lo que paralizó a la multitud.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">1:25 – 1:35</span></div><div class="script-dialog">{reportera} Entendemos que hubo una acusación directa muy grave. Nuestro reportero en el terreno tiene la reacción de la multitud.</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">1:35 – 1:55</span></div><div class="script-dialog">Correcto {presentadora}. Pedro acusó directamente a la multitud aquí presente de haber crucificado a Jesús de Nazaret, a quien él identifica como el Mesías. ¡Pero luego afirmó que Dios lo resucitó!</div></div>
+      <div class="script-card actor-reportero"><div class="script-card-header"><span class="script-role">Reportero</span><span class="script-time">1:55 – 2:10</span></div><div class="script-dialog">El impacto fue inmediato. Fuentes en la multitud nos confirman que "sintieron el corazón traspasado". La gente gritaba a los apóstoles: "Hermanos, ¿qué debemos hacer?".</div></div>
+      <div class="script-card actor-presentador"><div class="script-card-header"><span class="script-role">Presentador</span><span class="script-time">2:10 – 2:20</span></div><div class="script-dialog">Una reacción increíble. ¿Cuál fue la respuesta a esa pregunta? Volvemos con nuestra reportera. {reportera}</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:20 – 2:35</span></div><div class="script-dialog">La directriz fue clara {presentador}: "Arrepiéntanse y bautícese cada uno en el nombre de Jesucristo para el perdón de sus pecados". ¿El resultado? Cifras de última hora: ¡alrededor de 3.000 personas han sido bautizadas hoy!</div></div>
+      <div class="script-card actor-reportera"><div class="script-card-header"><span class="script-role">Reportera</span><span class="script-time">2:35 – 2:50</span></div><div class="script-dialog">Y el efecto secundario es lo más impactante: esta no es solo una conversión religiosa, es un movimiento social. Los nuevos conversos están vendiendo sus propiedades y bienes, creando un fondo común. Se reúnen a diario en el Templo y, cito, "parten el pan en sus casas con alegría y sencillez de corazón". Volvemos al estudio.</div></div>
+      <div class="script-card actor-presentadora"><div class="script-card-header"><span class="script-role">Presentadora</span><span class="script-time">2:50 – 3:00</span></div><div class="script-dialog">Gracias {reportera}. Un cambio radical. 3.000 nuevos miembros en un solo día y el nacimiento de una comunidad que lo comparte todo. Sin duda, un evento que marcará la historia de esta ciudad y también del mundo.</div></div>
+    </div>
+  </div>
+  <div class="back-top"><a href="#top">↑ Volver al inicio</a></div>
+</section>
+
+<footer>
+  <div class="cross">✝</div>
+  <p>Catequesis Prematrimonial</p>
+  <p>Parroquia San Nicolás de Tolentino</p>
+</footer>
+
+<script>
+// Store original HTML for each guion's cards
+const originals = {};
+for (let i = 1; i <= 5; i++) {
+  originals[i] = document.getElementById('cards-' + i).innerHTML;
+}
+
+function activateGuion(n) {
+  const names = {
+    presentador: document.getElementById('g'+n+'-presentador').value.trim(),
+    presentadora: document.getElementById('g'+n+'-presentadora').value.trim(),
+    reportero: document.getElementById('g'+n+'-reportero').value.trim(),
+    reportera: document.getElementById('g'+n+'-reportera').value.trim()
+  };
+
+  // Validate all names filled
+  if (!names.presentador || !names.presentadora || !names.reportero || !names.reportera) {
+    alert('Por favor, ingresa los 4 nombres para personalizar el guion.');
+    return;
+  }
+
+  // Replace placeholders with styled names
+  let html = originals[n];
+
+  const replacements = [
+    { key: 'presentador', css: 'n-presentador' },
+    { key: 'presentadora', css: 'n-presentadora' },
+    { key: 'reportero', css: 'n-reportero' },
+    { key: 'reportera', css: 'n-reportera' }
+  ];
+
+  // Replace longer keys first to avoid partial matches (presentadora before presentador)
+  const sortedKeys = ['presentadora', 'reportera', 'presentador', 'reportero'];
+
+  sortedKeys.forEach(key => {
+    const name = names[key];
+    const css = 'n-' + key;
+    const span = '<span class="inserted-name ' + css + '">' + name + '</span>';
+    // Match {key} placeholders
+    const regex = new RegExp('\\{' + key + '\\}', 'gi');
+    html = html.replace(regex, span);
+  });
+
+  document.getElementById('cards-' + n).innerHTML = html;
+
+  // Show names bar
+  const bar = document.getElementById('names-bar-' + n);
+  bar.innerHTML =
+    '<span class="name-tag" style="background:var(--presentador-bg)">👔 ' + names.presentador + '</span>' +
+    '<span class="name-tag" style="background:var(--presentadora-bg)">👔 ' + names.presentadora + '</span>' +
+    '<span class="name-tag" style="background:var(--reportero-bg)">🎤 ' + names.reportero + '</span>' +
+    '<span class="name-tag" style="background:var(--reportera-bg)">🎤 ' + names.reportera + '</span>';
+
+  // Toggle visibility
+  document.getElementById('form-' + n).classList.add('hidden');
+  document.getElementById('script-area-' + n).classList.remove('hidden');
+}
+
+function resetGuion(n) {
+  // Restore original HTML
+  document.getElementById('cards-' + n).innerHTML = originals[n];
+  // Clear inputs
+  ['presentador','presentadora','reportero','reportera'].forEach(role => {
+    document.getElementById('g'+n+'-'+role).value = '';
+  });
+  // Toggle visibility
+  document.getElementById('script-area-' + n).classList.add('hidden');
+  document.getElementById('form-' + n).classList.remove('hidden');
+}
+
+function toggleBible(id) {
+  document.getElementById(id).classList.toggle('expanded');
+}
+</script>
+</body>
+</html>
